@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "page": "home_dashboard",
+    "version": "1.0",
+    "generated_at": "2026-01-12 09:55:45"
+  },
+  "context": {
+    "project": "PROJECT A",
+    "environment": {
+      "key": "test",
+      "label": "测试"
+    },
+    "user": {
+      "name": "admin123",
+      "role": "管理员"
+    }
+  },
+  "kpis": [
+    {
+      "id": "last_run",
+      "title": "最近一次测试执行",
+      "value": "API测试",
+      "status": {
+        "type": "ok",
+        "label": "成功"
+      },
+      "meta_left": "时间：2026/01/01 10:21",
+      "meta_right": "查看报告",
+      "action": "open-report"
+    },
+    {
+      "id": "risk",
+      "title": "当前风险状态",
+      "value": "",
+      "status": {
+        "type": "danger",
+        "label": "存在高风险"
+      },
+      "meta_left": "来源：失败未复测 / 核心策略未执行",
+      "meta_right": "进入风险中心",
+      "action": "open-risk-center"
+    },
+    {
+      "id": "running",
+      "title": "当前运行状态",
+      "value": "",
+      "status": {
+        "type": "running",
+        "label": "运行中"
+      },
+      "meta_left": "进度：23 / 200",
+      "meta_right": "查看运行",
+      "action": "open-running"
+    },
+    {
+      "id": "trend",
+      "title": "质量趋势（7天）",
+      "value": "失败率 4.2%",
+      "status": {
+        "type": "warn",
+        "label": "↑ 1.1%"
+      },
+      "meta_left": "风险条目：12",
+      "meta_right": "查看趋势",
+      "action": "open-trend"
+    }
+  ],
+  "action_center": {
+    "title": "行动中心",
+    "subtitle": "右侧必须“可执行”。每条都要有动作按钮，不允许纯展示。",
+    "sections": [
+      {
+        "title": "需要你处理",
+        "badge": {
+          "type": "danger",
+          "label": "P0 优先"
+        },
+        "items": [
+          {
+            "title": "核心策略连续失败（6 次）",
+            "desc": "影响：登录链路 · 建议：立刻重跑并检查环境/数据",
+            "priority": {
+              "type": "danger",
+              "label": "P0"
+            },
+            "actions": [
+              {
+                "label": "查看详情",
+                "type": "primary",
+                "action": "ac-view-detail"
+              },
+              {
+                "label": "重跑",
+                "type": "default",
+                "action": "ac-rerun"
+              },
+              {
+                "label": "暂停任务",
+                "type": "danger",
+                "action": "ac-pause"
+              }
+            ]
+          },
+          {
+            "title": "断言缺失资产（15）",
+            "desc": "风险：误放行 · 建议：补字段级断言或 contract",
+            "priority": {
+              "type": "warn",
+              "label": "P1"
+            },
+            "actions": [
+              {
+                "label": "进入治理",
+                "type": "primary",
+                "action": "ac-govern"
+              },
+              {
+                "label": "导出清单",
+                "type": "default",
+                "action": "ac-export"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "正在发生",
+        "badge": {
+          "type": "running",
+          "label": "运行中"
+        },
+        "items": [
+          {
+            "title": "回归测试任务 #1024",
+            "desc": "进度：23/200 · 预计剩余：12m · 失败：2",
+            "priority": {
+              "type": "running",
+              "label": "RUN"
+            },
+            "actions": [
+              {
+                "label": "查看日志",
+                "type": "primary",
+                "action": "ac-log"
+              },
+              {
+                "label": "查看队列",
+                "type": "default",
+                "action": "ac-queue"
+              },
+              {
+                "label": "终止",
+                "type": "danger",
+                "action": "ac-stop"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "建议行动",
+        "badge": {
+          "type": "default",
+          "label": "P2"
+        },
+        "items": [
+          {
+            "title": "7 天未执行策略（8）",
+            "desc": "建议：加入冒烟或本次回归，避免盲区",
+            "priority": {
+              "type": "warn",
+              "label": "P2"
+            },
+            "actions": [
+              {
+                "label": "加入本次执行",
+                "type": "primary",
+                "action": "ac-add-run"
+              },
+              {
+                "label": "查看列表",
+                "type": "default",
+                "action": "ac-list"
+              }
+            ]
+          },
+          {
+            "title": "新增资产待配置（5）",
+            "desc": "建议：分配标签/策略，补齐期望数据",
+            "priority": {
+              "type": "ok",
+              "label": "NEW"
+            },
+            "actions": [
+              {
+                "label": "去配置",
+                "type": "primary",
+                "action": "ac-config"
+              },
+              {
+                "label": "稍后提醒",
+                "type": "default",
+                "action": "ac-remind"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

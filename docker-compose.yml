@@ -1,0 +1,71 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: test-platform-postgres-1
+    environment:
+      POSTGRES_DB: test_platform
+      POSTGRES_USER: test_platform
+      POSTGRES_PASSWORD: test_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - test_platform_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U test_platform -d test_platform"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    container_name: test-platform-redis-1
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  platform_service:
+    build:
+      context: .
+      dockerfile: services/platform_service/Dockerfile
+    image: test-platform-platform_service:latest
+    container_name: test-platform-platform_service-1
+    ports:
+      - "8000:8000"
+    environment:
+      # ⚠️ 这里必须和 postgres 的三件套一致
+      PLATFORM_DATABASE_URL: "postgresql+psycopg://test_platform:test_platform@postgres:5432/test_platform"
+      PLATFORM_REDIS_URL: "redis://redis:6379/0"
+      # 可选：调试时更清晰
+      PLATFORM_ALLOW_CORS: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  executor_service:
+    build:
+      context: .
+      dockerfile: services/executor_service/Dockerfile
+    image: test-platform-executor_service:latest
+    container_name: test-platform-executor_service-1
+    # executor 一般不需要对外暴露端口；需要再加
+    environment:
+      # 你 executor settings 里默认就是这些值，我这里显式写出来，避免“以为配了其实没配”
+      EXECUTOR_REDIS_URL: "redis://redis:6379/0"
+      PLATFORM_API_BASE: "http://platform_service:8000"
+      WORKER_ID: "worker-1"
+    depends_on:
+      redis:
+        condition: service_healthy
+      platform_service:
+        condition: service_started
+
+volumes:
+  test_platform_pgdata:

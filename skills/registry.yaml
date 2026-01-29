@@ -1,0 +1,32 @@
+skills:
+  audit.baseline:
+    file: audit_baseline.md
+    description: Scan repo and output GAP checklist only
+
+  patch.diff_only:
+    file: patch_diff_only.md
+    description: Generate minimal git diff patch (max 3 files)
+
+  contract.yaml_generator:
+    file: contract_yaml.md
+    description: Convert PRD into contract-first YAML
+
+  pytest.case_pack:
+    file: pytest_case_pack.md
+    description: Generate minimal pytest pack (5 cases)
+
+  frontend.api_mapping:
+    file: frontend_api_mapping.md
+    description: Map dashboard modules to APIs + mock fields
+
+  brainstorming:
+    file: superpowers_planning.md
+    description: Clarify intent, constraints, acceptance, and risks (no code)
+
+  writing_plans:
+    file: superpowers_planning.md
+    description: Produce an executable plan with timeboxes, files, and checks
+
+  tdd_loop:
+    file: tdd_loop.md
+    description: Red-Green-Refactor loop template for patch-sized delivery

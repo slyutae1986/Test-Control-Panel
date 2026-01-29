@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>测试控制平台 - 首页控制台</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-label="Sidebar">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true"></div>
+        <div>
+          <div class="brand-title">测试控制平台</div>
+          <div class="brand-sub">Control Console</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="hint">主导航</div>
+        <a class="active" href="javascript:void(0)" data-action="nav-home">
+          运营概况 <span class="nav-sub">Home</span>
+        </a>
+        <a href="javascript:void(0)" data-action="nav-api">
+          API测试 <span class="nav-sub">API</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">v1.0 · IA Demo · 静态稿</div>
+    </aside>
+
+    <!-- Topbar -->
+    <header class="topbar" aria-label="Topbar">
+      <div class="topbar-card">
+        <div class="left-tools">
+          <div class="select">
+            <label>当前项目</label>
+            <select id="projectSelect"></select>
+          </div>
+
+          <span class="tag env-test" id="envTag">当前环境：-</span>
+          <span class="tag" id="refreshTag">数据刷新：自动</span>
+        </div>
+
+        <div class="userbox">
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="user-meta">
+            <div class="name" id="userName">-</div>
+            <div class="sub" id="userRole">角色：-</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main class="main" aria-label="Main">
+      <div class="content-grid">
+        <!-- Left column -->
+        <section class="panel">
+          <h2>平台状态概览</h2>
+          <div class="sub">首屏闭环：状态 → 行动 → 下钻。KPI 与行动中心数据来自 mock.json。</div>
+
+          <!-- KPI: rendered by JS -->
+          <div class="kpis" id="kpiGrid"></div>
+
+          <!-- Actions (kept static in v1.0 demo) -->
+          <div class="actions">
+            <h2 class="section-title">主操作区</h2>
+            <div class="sub">把最常用的动作放在“第一眼”。强主次，不搞平均用力。</div>
+
+            <div class="primary-actions">
+              <button class="btn primary" type="button" data-action="run-test">
+                <div>
+                  ▶ 发起测试
+                  <div class="small">选择策略 / 环境 / 执行规则</div>
+                </div>
+                <span class="pill running pill-invert">Run</span>
+              </button>
+
+              <button class="btn" type="button" data-action="create-strategy">
+                <div>
+                  🧠 新建测试策略
+                  <div class="small">覆盖核心链路 / 冒烟 / 回归</div>
+                </div>
+                <span class="pill">Create</span>
+              </button>
+            </div>
+
+            <div class="secondary-actions">
+              <button class="mini" type="button" data-action="open-recent">
+                <div class="name">最近执行</div>
+                <div class="desc">快速复用参数</div>
+              </button>
+              <button class="mini" type="button" data-action="edit-strategy">
+                <div class="name">编辑策略</div>
+                <div class="desc">调整权重/标签</div>
+              </button>
+              <button class="mini" type="button" data-action="open-assets">
+                <div class="name">测试资产</div>
+                <div class="desc">API / 用例 / 断言</div>
+              </button>
+              <button class="mini" type="button" data-action="import-api">
+                <div class="name">导入接口</div>
+                <div class="desc">OpenAPI / YAML</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Situation (static for demo) -->
+          <div class="situation">
+            <h2 class="section-title">当前测试态势</h2>
+            <div class="sub">这里保持静态示例；你确认字段后，我可以同样抽到 mock.json。</div>
+
+            <div class="split">
+              <div class="panel inner">
+                <h3>失败 Top5</h3>
+                <div class="list">
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">login_state · 连续失败 6 次</div>
+                      <p class="subline">策略：核心登录链路 · 最近：10 分钟前</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill danger">P0</span>
+                      <span class="link" data-action="open-case">查看</span>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">setUmbrellaUserTags · 断言缺失</div>
+                      <p class="subline">资产：标签设置 · 风险：弱断言</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill warn">P1</span>
+                      <span class="link" data-action="fix-assert">补断言</span>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">get_user_detail · 状态码波动</div>
+                      <p class="subline">最近 24h 失败率：12%</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill warn">P1</span>
+                      <span class="link" data-action="open-diagnose">定位</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel inner">
+                <h3>未覆盖 / 久未执行</h3>
+                <div class="list">
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">7 天未执行策略：8 条</div>
+                      <p class="subline">建议加入本次回归或冒烟</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill warn">P2</span>
+                      <span class="link" data-action="add-to-run">加入执行</span>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">弱断言资产：15 个</div>
+                      <p class="subline">仅校验 code / msg，风险偏高</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill warn">P2</span>
+                      <span class="link" data-action="open-govern">治理</span>
+                    </div>
+                  </div>
+                  <div class="item">
+                    <div class="left">
+                      <div class="mainline">新增资产待配置：5 个</div>
+                      <p class="subline">导入后未分配策略/标签</p>
+                    </div>
+                    <div class="right">
+                      <span class="pill ok">NEW</span>
+                      <span class="link" data-action="open-config">去配置</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- Right column: Action Center rendered by JS -->
+        <aside class="panel action-center" aria-label="Action Center">
+          <div class="ac-head">
+            <h2 id="acTitle">行动中心</h2>
+            <div class="sub" id="acSubtitle"></div>
+          </div>
+
+          <div id="actionCenterRoot"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
